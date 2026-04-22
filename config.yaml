@@ -1,0 +1,76 @@
+pairs:
+  - ticker_1: SPY
+    ticker_2: IVV
+    name: "SP500 Arb"
+    category: "Large Cap US Equity"
+    hedge_ratio: 1.0
+    zscore_entry: 2.0
+    zscore_exit: 0.5
+    zscore_stop: 3.5
+
+  - ticker_1: QQQ
+    ticker_2: XLK
+    name: "Nasdaq vs Tech Sector"
+    category: "Tech Equity"
+    hedge_ratio: null
+    zscore_entry: 2.0
+    zscore_exit: 0.5
+    zscore_stop: 3.5
+
+  - ticker_1: GLD
+    ticker_2: IAU
+    name: "Gold ETF Arb"
+    category: "Commodity"
+    hedge_ratio: 1.0
+    zscore_entry: 2.0
+    zscore_exit: 0.5
+    zscore_stop: 3.5
+
+  - ticker_1: EEM
+    ticker_2: VWO
+    name: "Emerging Markets Arb"
+    category: "Emerging Market Equity"
+    hedge_ratio: null
+    zscore_entry: 2.0
+    zscore_exit: 0.5
+    zscore_stop: 3.5
+
+data:
+  source: yfinance
+  interval: "1d"
+  lookback_days: 730
+  raw_dir: data/raw
+  processed_dir: data/processed
+  backtest_dir: data/backtests
+
+cointegration:
+  significance_level: 0.05
+  adf_max_lags: 10
+  rolling_window: 60
+  half_life_min: 5
+  half_life_max: 60
+
+ou_process:
+  estimation_window: 252
+  min_observations: 60
+
+backtest:
+  capital: 100000
+  position_size: 0.10
+  max_positions: 4
+  commission_bps: 1.0
+  slippage_bps: 0.5
+  start_date: "2022-01-01"
+  end_date: "2024-12-31"
+
+costs:
+  borrow_rate_annual: 0.005
+  tax_rate: 0.0
+
+dashboard:
+  host: "0.0.0.0"
+  port: 8501
+  refresh_interval_seconds: 60
+  theme: "dark"
+
+tickers: [SPY, IVV, QQQ, XLK, GLD, IAU, EEM, VWO]
